@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in DCS Career does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem.
+
+        **Everything you write or attach here is public.** Please do not attach your data folder or pilot files, because they contain your flights and names. If you add a screenshot, check it for private details first.
+
+        If you have found a security problem, please follow the [security policy](https://github.com/Airmatics/DCS-Career/security/policy) instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. I opened ...
+        2. I clicked ...
+        3. I expected ..., but ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Setup, update or uninstalling
+        - DCS import
+        - Logbook, hangar or statistics
+        - Ranks, medals or unlocks
+        - Patch Workshop
+        - Squadron or squadron bar
+        - Data and backup
+        - Somewhere else
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version of DCS Career
+      description: You find it in the program under "Data and backup". If the program does not start, enter the version you downloaded.
+      placeholder: "2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: flight
+    attributes:
+      label: Your flight in DCS
+      description: Only for problems with the DCS import. Aircraft, map, and single-player or multiplayer.
+      placeholder: F-16C Viper, Syria, multiplayer
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: You can drag screenshots into this field.
