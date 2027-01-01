@@ -1,0 +1,386 @@
+﻿DCS CAREER
+==========
+
+Ein Pilotenlogbuch für DCS World. Früher hieß das Programm DCS-Logbuch.
+Inoffizielles Fanprojekt, nicht mit Eagle Dynamics verbunden. Mehr dazu unter HINWEIS.
+English version of this guide: README.txt
+
+
+INSTALLIEREN
+1. DCS-Career-Setup.exe doppelklicken. Warnt Windows davor, lies zuerst den nächsten Abschnitt.
+2. Oben im Fenster "Deutsch" oder "English" wählen.
+3. "Flüge automatisch aus DCS übernehmen" legt ein kleines Skript in deinen DCS-Ordner. Willst
+   du das nicht, nimm den Haken heraus. Dann auf "Installieren" klicken.
+4. Danach startest du DCS Career über das Startmenü oder die Verknüpfung auf dem Desktop.
+
+Das Programm heißt DCS-Career.exe und liegt unter %LOCALAPPDATA%\Programs\DCS-Career.
+Es wird nur für dein Windows-Konto installiert und braucht keine Administratorrechte.
+Das Fenster nutzt das in Windows enthaltene Microsoft Edge (ersatzweise Chrome).
+Das Programm ist nur auf diesem PC erreichbar und braucht kein Internet.
+
+Neue Version: DCS Career schließen, kurz warten und das neue Setup starten. Piloten und Flüge
+bleiben erhalten. Welche Version du hast, steht links unter "Daten und Sicherung".
+Entfernen: Windows-Einstellungen > Apps > Installierte Apps > DCS Career. Dabei wird auch das
+Skript aus DCS entfernt. Ob deine Piloten, Flüge und Bilder gelöscht werden, wirst du gefragt.
+
+
+WARNUNG VON WINDOWS
+Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb beim Start melden:
+"Der Computer wurde durch Windows geschützt" und "Unbekannter Herausgeber". Das sagt nur, dass
+Windows den Herausgeber nicht kennt. Ob du der Quelle vertraust, entscheidest du selbst.
+1. Vergleiche zuerst die Prüfsumme. Sie steht in der Datei "Pruefsumme - Checksum.txt".
+   Öffne im Explorer den Ordner mit dem Setup, klicke oben in die Adresszeile, tippe powershell
+   und drücke Enter. Gib dann ein:
+     Get-FileHash .\DCS-Career-Setup.exe
+2. Stimmt der Wert unter "Hash" nicht mit dem in der Datei überein, starte das Setup nicht.
+3. Stimmt er überein und vertraust du der Quelle, klicke auf "Weitere Informationen" und dann
+   auf "Trotzdem ausführen".
+Die Prüfsumme zeigt, ob die Datei unverändert bei dir angekommen ist. Ob du der Quelle
+vertrauen kannst, zeigt sie nicht.
+Meldet dein Virenschutzprogramm etwas, schalte es nicht einfach ab. Vergleiche die Prüfsumme
+und starte das Setup im Zweifel nicht.
+
+Das Setup braucht keine Administratorrechte und lädt nichts nach. Der komplette Quelltext liegt
+nach dem Installieren in den Ordnern src, app und dcs. Das Programm ist nur auf deinem eigenen
+PC erreichbar und sendet nichts ins Internet. Nutzt du für die Staffel einen Cloud-Ordner,
+gleicht ihn der Cloud-Dienst ab, nicht DCS Career.
+
+
+NOCH DAS ALTE DCS-LOGBUCH INSTALLIERT?
+Einfach das neue Setup starten. Es aktualisiert die alte Installation an ihrem Platz.
+- Piloten, Flüge und Bilder bleiben erhalten.
+- Die alte Verknüpfung wird durch "DCS Career" ersetzt.
+- Der Ordner heißt weiter %LOCALAPPDATA%\Programs\DCS-Logbuch.
+- Das Aufzeichnungsskript in DCS heißt weiter DCS-Logbuch.lua.
+Hast du das alte Logbuch ohne Setup aus einem eigenen Ordner gestartet, findet das neue Setup
+ihn nicht. Schließe dann nach dem Installieren beide Programme und kopiere den Ordner "Daten"
+aus dem alten Ordner neben die neue DCS-Career.exe.
+
+
+OHNE SETUP
+Hast du den ganzen Programmordner, brauchst du kein Setup.
+1. Den Ordner an einen festen Platz legen, z. B. nach "Dokumente". Nicht unter "C:\Programme",
+   dort darf das Programm keine Daten speichern. Der Ordner darf heißen, wie du willst.
+2. DCS-Career.exe doppelklicken. Der Inhalt des Ordners muss zusammenbleiben.
+3. Optional: Rechtsklick auf die EXE > Weitere Optionen anzeigen > Senden an > Desktop.
+
+
+SPRACHE
+DCS Career gibt es auf Deutsch und Englisch. Du wählst die Sprache oben im Setup-Fenster und
+später jederzeit im Programm links unten mit "Deutsch" und "English". Ohne Auswahl gilt die
+Sprache von Windows: Deutsch bei deutschem Windows, sonst Englisch.
+- Die Wahl steht in sprache.txt neben der EXE.
+- Piloten und Flüge ändern sich dadurch nicht. Freunde mit verschiedenen Sprachen können sich
+  trotzdem austauschen.
+- Die englischen Texte stehen in app\js\en.js, die Umschaltung in app\js\sprache.js, Bilder mit
+  englischer Aufschrift in app\look\en.
+
+
+ERSTE SCHRITTE
+1. "Ersten Piloten anlegen": Callsign, Staffel, Nation und Bild. Aus Nation und
+   Teilstreitkraft schlägt das Programm die passenden Dienstgrade vor.
+2. "Flug eintragen": Fehlt ein Muster im Hangar, wählst du es direkt im Formular aus.
+3. Orden und Beförderungen kommen nach dem Speichern automatisch.
+Erst einmal umsehen: "Beispielpilot ansehen" legt einen Piloten mit erfundenen Flügen an. Du
+kannst ihn jederzeit löschen.
+
+
+PILOTENBILD
+Unter "Pilot anlegen" und "Profil bearbeiten" stehen acht fertige Bilder zur Auswahl, vom
+Ersten Weltkrieg bis heute, und die Zeichnung. Ein eigenes Bild geht auch: ins Bildfeld klicken
+oder die Datei hineinziehen. Die Liste der fertigen Bilder steht in app\js\portraits.js.
+
+
+AUTOMATISCHE ÜBERNAHME AUS DCS
+Ein kleines Skript in DCS schreibt deine Flüge mit, im Einzelspieler und im Mehrspieler.
+Einrichten: beim Installieren den Haken gesetzt lassen oder später im Programm links
+"DCS-Übernahme" > "In DCS einrichten". Danach DCS neu starten.
+- Eingetragen wird nach dem Missionsende. War das Logbuch zu, holt es die Flüge beim
+  nächsten Öffnen nach.
+- Ein Flug reicht vom ersten Start bis zum Aussteigen, Verlust oder Missionsende.
+  Zwischenlandungen zählen als Landungen. Flüge unter einer Minute werden nur eingetragen, wenn
+  die Maschine verloren ging.
+- Übernommen werden Datum, Karte, Mission, Muster, Flugzeit, Start- und Landeort, Landungen,
+  Trägerlandungen, Nachtflug, Abschüsse und Ergebnis. Alles lässt sich danach ändern.
+- Eine Notlandung erkennt das Logbuch nicht, die stellst du beim Flug selbst ein.
+- Im Mehrspieler bestimmt der Server, was DCS meldet. Fehlt etwas, trag es nach.
+- Die Flüge bekommt der ausgewählte Pilot oder ein fester, einstellbar unter "DCS-Übernahme".
+  Dort lässt sich die Übernahme auch anhalten und das Skript wieder aus DCS entfernen.
+Aufzeichnungen: Gespeicherte Spiele\DCS\Logbuch. Übernommene Dateien darfst du löschen.
+
+
+ORDEN
+- Jeder Orden kann mehrfach verdient werden, nur Challenge Coins gibt es einmal. Der Zähler
+  (x3) steht am Orden, auf dem Band sitzen Eichenlaub (silbern = 5 weitere) oder Sterne, in der
+  Ordensspange auch eine Ziffer.
+- Oben auf der Seite filterst du nach "Verliehen", "Fast geschafft" (mindestens die Hälfte ist
+  erreicht, das Nächste steht vorn) und "Noch offen".
+- Orden werden immer aus dem Logbuch berechnet. Korrigierst oder löschst du einen Flug,
+  passen sich Orden, Statistik und Rang an.
+- Eigenes Bild oder andere Schwelle: Orden anklicken > "Orden anpassen".
+- Trainingsflüge zählen für Flugzeit und Landungen, nicht für Kampforden.
+- Orden mit Band erscheinen in der Ordensspange, Abzeichen ohne Band nur unter "Orden".
+- Historische Orden gibt es nur mit historischen Mustern, zum Beispiel Weltkriegsorden mit
+  Bf 109, Fw 190, Spitfire, Mosquito, P-47, P-51, TF-51, F4U und I-16. Die Muster stehen
+  unter ERAS in app\js\catalog.js.
+
+
+ORDEN DER NATIONEN
+Unter "Profil bearbeiten" > "Dienstgrade und Orden nach" bestimmst du die Laufbahn. Danach
+richten sich auch die Orden: Ein deutscher Pilot bekommt das Ehrenkreuz der Bundeswehr für
+Tapferkeit, ein britischer das Victoria Cross, ein amerikanischer die Medal of Honor.
+- Bedingungen, Punkte und Freischaltungen sind bei allen Nationen gleich. Ausnahme: Zwei Orden
+  aus dem Zweiten Weltkrieg zählen je nach Nation andere Muster, etwa Bf 109 und Fw 190.
+- Wechselst du die Laufbahn, werden deine Orden sofort in die der neuen Nation umgerechnet.
+- Freunde siehst du mit den Orden ihrer eigenen Nation.
+- Wo es kein echtes Vorbild gibt, ist der Orden im Stil der Nation entworfen. Das steht beim
+  Orden.
+Die Zuordnung steht in app\js\nations.js.
+
+
+RANG
+Es gibt nur Pilotendienstgrade: Anwärter, Offiziere bis zum General und bei der US Army
+die Warrant Officers. Wählbar sind USA (Air Force, Army, Navy, Marine Corps), Bundeswehr,
+Royal Air Force, Frankreich und Russland/Sowjetunion.
+Punkte gibt es für Flugzeit (10 je Stunde), sichere Flüge (5), Abschüsse (1 bis 12 je Ziel)
+und Orden (5 bis 200). Ein Klick auf den Rang zeigt die ganze Laufbahn.
+Richtwert US Air Force: Captain nach etwa 125, Lieutenant Colonel nach etwa 500 Stunden.
+Schneller oder langsamer: CAREER_POINTS in app\js\ranks.js verkleinern oder vergrößern.
+Wer nicht als Anwärter beginnen will, stellt im Profil "Startet als" um.
+
+
+BILDER IM HANGAR
+Ist DCS auf dem PC installiert, zeigt der Hangar zu jedem Muster ein Spielbild oder die
+Zeichnung aus deiner DCS-Installation, auch bei Steam. Die Bilder werden nur angezeigt, nicht
+kopiert. Welche es gibt, hängt von deinen Modulen ab. Ohne DCS erscheint eine Umrisszeichnung.
+Muster mit Bild stehen vorn, danach kommen die Zeichnungen. Ab zwei Mustern kannst du anders
+sortieren, zum Beispiel nach Stunden, Kills oder zuletzt geflogen, und nach Jet, Hubschrauber,
+Propeller oder Transport filtern. Ab sieben Mustern gibt es dazu ein Suchfeld.
+Eigener Screenshot: im Hangar "Bearbeiten" und das Bild ins Feld ziehen, es hat immer Vorrang.
+
+
+AKTE GESTALTEN
+Deine Akte ist der Bereich oben im Programm mit Bild, Callsign, Rang und Ordensspange.
+Beförderungen und Orden schalten Rahmen, Patches, Rufzeichen-Titel und Hintergründe frei.
+Auswählen: auf das Pilotenbild oder "Akte gestalten" klicken. Gesperrte Teile zeigen, was
+dafür nötig ist. Was ein Dienstgrad bringt, steht in der Laufbahn, was ein Orden bringt,
+beim Orden selbst. Die Bilder liegen in app\look und lassen sich durch eigene Dateien
+mit gleichem Namen ersetzen. Die Regeln stehen in app\js\unlocks.js.
+Eigene Patches aus der Patch-Werkstatt stehen hier auch zur Auswahl, sie sind immer frei.
+
+
+PATCH-WERKSTATT
+Links in der Leiste auf "Patch-Werkstatt" klicken. Dort entwirfst du eigene gestickte Patches,
+ganz neu oder ausgehend von einer der acht Vorlagen.
+1. Grundform wählen (21 Formen), dazu Muster (20), Schriftfeld und Rand.
+2. Motive aussuchen. Es gibt 159 in zehn Gruppen: Schwingen, Vögel, Tiere, Köpfe und Helme,
+   Flugzeuge und Gerät, Waffen, Zeichen, Himmel und Natur, Formen, Flaggen.
+3. Motive auf dem Patch verschieben, vergrößern, drehen, spiegeln, doppelt setzen (links und
+   rechts) und nach vorn oder hinten holen. Sie dürfen auch über den Rand hinausragen.
+4. Text dazusetzen. Er wird gestickt, gerade oder gebogen, auf Wunsch mit Umrandung, auf einem
+   Streifen oder auf einem Banner.
+5. Einen Namen geben und "Patch speichern". Hörst du vorher auf, bleibt der Entwurf in der
+   Werkstatt liegen, und du kannst später daran weiterarbeiten.
+- Drehen: mit dem Griff am Teil, mit dem Regler oder als genaue Gradzahl. Du stellst ein, in
+  welchen Schritten das Teil einrastet (5, 15 oder 45 Grad). Das Einrasten lässt sich auch ganz
+  ausschalten.
+- Farben: aus der Palette mit Garnfarben oder eine eigene Farbe, jeweils einzeln für Stoff,
+  Muster, Schriftfeld, Rand, jedes Motiv und jeden Text.
+- Tastatur: Die Pfeiltasten verschieben, mit Umschalt in großen Schritten. Entf löscht, Strg+D
+  verdoppelt, Strg+Z macht rückgängig, Strg+Y wiederholt.
+
+Ein Klick auf einen fertigen Patch zeigt, was du damit machen kannst:
+- Tragen: Der Patch steckt dann an deiner Akte. Freunde in der Staffel sehen ihn dort auch.
+  Dafür braucht ihr beide die neueste Version.
+- Als Bild verschicken: PNG speichern oder kopieren, zum Beispiel für Discord.
+- Als Patch-Datei verschicken (Endung .dcspatch): Dein Freund lädt sie in seiner
+  Patch-Werkstatt mit "Patch-Datei öffnen" oder zieht sie ins Fenster. Er kann den Patch dann
+  auch weiter bearbeiten.
+Dateien: Der Editor steht in app\js\studio.js, Motive und Namen in app\js\motivliste.js,
+Prüfung und Bilder in app\js\patch.js, die Stickerei in app\js\stick, Vorschaubilder in
+app\look\teil.
+
+
+BILDNACHWEIS
+Neun Hintergründe sind echte, gemeinfreie Fotos (Public Domain) von Wikimedia Commons,
+zugeschnitten und farblich angeglichen. Dateinamen dort:
+  Über den Wolken   230323-F-LY743-1806 - Wraith takes to the skies.jpg
+  Morgenrot         Five F-16 Fighting Falcon aircraft and a KC-135 ... DF-SC-84-00655.jpg
+  Wüstensturm       USAF F-16A F-15C F-15E Desert Storm pic 2.jpg
+  Dschungel         UH-1D helicopters in Vietnam 1966.jpg
+  Kaukasus          A-10A 91st TFS in flight 1987.JPEG
+  Ehrenformation    Thunderbirds perform first Delta Formation sortie of 2015.jpg
+  Hohe See          Grumman F-14A Tomcats of VF-142 fly over USS Dwight D. Eisenhower.jpg
+  Nordlicht         Aurora borealis over Eielson Air Force Base, Alaska.jpg
+  Geleitzug 1944    Consolidated B-24D Liberators of the 93rd Bomb Group, circa in 1943.jpg
+Die Fotos bedeuten keine Unterstützung durch das US-Militär.
+Die acht fertigen Pilotenbilder sind mit KI erstellt.
+
+
+STAFFEL: PILOTEN VON FREUNDEN SEHEN
+Links auf "Staffel" klicken. Dort findest du auch die ausführliche Anleitung.
+Weg 1, gemeinsamer Ordner (läuft nach dem Einrichten von selbst):
+  1. Du und dein Freund installiert Dropbox. Ein kostenloses Konto reicht.
+  2. Lege in deinem Dropbox-Ordner einen Ordner an, zum Beispiel "Staffel", und teile ihn mit
+     deinem Freund. Er muss Dateien darin bearbeiten dürfen und die Einladung annehmen.
+  3. Beide in DCS Career: Staffel > Einrichten > Ordner wählen, denselben Ordner nehmen, den
+     eigenen Piloten ankreuzen, Speichern.
+  OneDrive oder Google Drive gehen auch, wenn der geteilte Ordner bei euch beiden im Explorer
+  liegt.
+Weg 2, Datei schicken: Staffel > Einrichten > Pilotendatei speichern, die Datei verschicken.
+Der andere klickt auf Staffel > Pilotendatei öffnen oder zieht die Datei ins Fenster.
+- Beide brauchen DCS Career, am besten in der neuesten Version.
+- Freunde können deine Flüge nur ansehen.
+- Immer dabei sind Profil, Name, Flüge, Muster und der eigene Patch, den du trägst. Notizen und
+  dein eigenes Pilotenbild werden nur geteilt, wenn du sie freigibst. In den Notizen
+  automatischer Flüge können Namen anderer Spieler stehen.
+- Wer Zugriff auf den Ordner hat, kann die Dateien darin lesen und löschen. Teile ihn nur mit
+  Leuten, denen du vertraust.
+
+
+STAFFEL-ORDEN
+Zehn Orden gibt es nur für gemeinsame Kampfeinsätze. Als gemeinsam zählt ein Flug, wenn du und
+ein Freund zur selben Zeit auf derselben Karte unterwegs wart und ihr unter "Staffel" verbunden
+seid. Das Logbuch erkennt das selbst und schreibt die Mitflieger an den Flug.
+Einzelspielerflüge aus DCS zählen nicht. Bei Flügen von Hand muss die Startzeit stimmen.
+
+
+STAFFELWAPPEN
+Staffel > "Staffelwappen gestalten": Motiv, Form, Muster, Farben, Name und Wahlspruch
+aussuchen. Das Wappen hängt in der Akte und in der Staffelkneipe. Freunde bekommen es beim
+nächsten Abgleich und können es auch ändern, es gilt die letzte Änderung.
+
+
+WOCHENAUFTRÄGE
+Jede Woche ab Montag bekommst du drei Befehle, abgestimmt auf deine letzten Flüge. Sie stehen
+auf der Übersicht. Jeder erfüllte Befehl zählt als Orden und bringt Punkte, alle drei zusammen
+einen weiteren. Dazu kommt ein Ziel für die ganze Staffel, für das ihr mindestens zu zweit
+etwas beitragen müsst. Die Aufgaben stehen in app\js\weekly.js.
+
+
+CHALLENGE COINS
+Zwölf Münzen für besonders schwere Taten. Jede gibt es nur ein einziges Mal, deine bisherigen
+Flüge zählen mit. Du findest sie unter "Orden", verdiente Münzen stehen in der Staffelkneipe
+in der Münzleiste. Ein Klick auf eine Münze zeigt, mit welchem Flug du sie verdient hast.
+- Jede Münze bringt einen eigenen Rufzeichen-Titel oder Patch, den es sonst nirgends gibt.
+- Ab 5 Münzen: Kommandeursrahmen für die Akte.
+- Mit allen 12: Hintergrund "Die Sammlung" und zwei Offizierssäbel für die Kneipe.
+- Drei Münzen sind geheim. Bis du sie hast, steht dort nur "Verschlusssache" und ein Hinweis.
+- Eine Münze bringt einmalig 15 Laufbahnpunkte.
+Die Regeln stehen in app\js\awards.js. Achtung: Dort stehen auch die geheimen.
+
+
+FLIEGERJAHR
+Dein Rückblick auf ein Jahr: Flugzeit, Lieblingsmuster, beste Einsätze, Orden und Staffel. Am
+Ende steht ein Bild zum Speichern oder Kopieren, zum Beispiel für Discord. Von Mitte Dezember
+bis Ende Januar liegt er auf der Übersicht, sonst findest du ihn unter "Statistik".
+
+
+REKORDE
+Unter "Statistik" stehen deine persönlichen Bestwerte: längster Flug, meiste Abschüsse in
+einem Flug, längste Serie ohne Verlust und mehr. Mit der Auswahl darüber gelten sie für ein
+einzelnes Muster. Brichst du einen Rekord, meldet das Logbuch es nach dem Flug.
+Trainingsflüge zählen nicht für Abschussrekorde. Die Regeln stehen in app\js\records.js.
+Darunter vergleicht eine Tabelle alle Muster. Ein Klick auf eine Spalte sortiert danach, ein
+zweiter Klick dreht die Reihenfolge um.
+
+
+STAFFELKNEIPE
+Dein eigener Raum füllt sich von selbst: Die wertvollsten Orden hängen in der Vitrine, alle
+freigeschalteten Patches und der eigene, den du trägst, am Balken. Die Rekorde stehen auf der
+Tafel. Modelle, Helm, Glocke und mehr kommen mit deinen Leistungen dazu; was noch fehlt, steht
+unter dem Raum.
+Eigene Fotos: auf einen der vier Bilderrahmen klicken. "Vollbild" zeigt den Raum groß,
+Esc beendet es. Auf dem Schild steht die Staffel aus dem Pilotenprofil.
+
+
+DATEN UND SICHERUNG
+Alles liegt im Unterordner "Daten" neben der DCS-Career.exe. Du öffnest ihn im Programm links
+über "Daten und Sicherung" > "Ordner öffnen".
+  data.json      alle Piloten, Flüge, eigenen Patches und Einstellungen
+  bilder\        hochgeladene Bilder
+  sicherungen\   automatische Sicherungen (die letzten 40)
+  freunde\       von Hand geöffnete Pilotendateien deiner Freunde
+  staffel.json   der gewählte gemeinsame Ordner
+Eine Sicherung entsteht vor der ersten Änderung eines Tages und vor dem Löschen eines Piloten.
+
+Backup: das Programm schließen und den Ordner "Daten" kopieren.
+Umzug: DCS Career auf dem neuen PC installieren und bei geschlossenem Programm den Ordner
+"Daten" neben die DCS-Career.exe legen.
+Sicherung zurückholen: Programm schließen, die vorhandene data.json umbenennen, die gewünschte
+Datei aus "sicherungen" nach "Daten" kopieren und in data.json umbenennen.
+
+
+WEITERGEBEN UND INS INTERNET STELLEN
+Dieser Abschnitt ist für alle, die DCS Career selbst zum Herunterladen anbieten.
+- Lade nur die beiden Dateien aus dem Ordner "Weitergeben" hoch: DCS-Career-Setup.exe und
+  "Pruefsumme - Checksum.txt".
+- Lade niemals den ganzen Programmordner hoch. Darin liegt der Ordner "Daten" mit deinen
+  Piloten, Flügen und Bildern.
+- Das Setup enthält keine Daten. Eingepackt werden das Programm, die beiden Anleitungen und die
+  Ordner app, dcs und src. Eigene Dateien, die du in diese Ordner gelegt hast, kommen mit.
+- Der Name deines Kontos auf der Upload-Seite kann für andere sichtbar sein.
+- Beide Dateien baust du mit src\setup\setup-bauen.ps1 (Rechtsklick > Mit PowerShell
+  ausführen). Jedes neue Setup hat eine neue Prüfsumme. Lade deshalb immer beide zusammen hoch.
+
+
+HINWEIS
+DCS Career ist ein inoffizielles Fanprojekt. Es ist nicht mit Eagle Dynamics verbunden und wird
+von Eagle Dynamics nicht unterstützt. DCS World ist ein Produkt von Eagle Dynamics. Marken und
+Namen gehören ihren jeweiligen Inhabern.
+
+
+AUFBAU
+  DCS-Career.exe      Programm (lokaler Server und Fenster)
+  Deinstallieren.exe  entfernt das Programm (nur nach einer Installation mit dem Setup)
+  sprache.txt         die gewählte Sprache
+  build.cmd           baut die EXE neu, nur nach Änderungen in src\ nötig
+  dcs\                Aufzeichnungsskript für DCS
+  src\                Quelltext der EXE
+  src\setup\          Installer; setup-bauen.ps1 baut ihn nach Weitergeben\ (ohne Daten)
+  app\                Oberfläche; Änderungen gelten nach einem Neustart
+    css\              Aussehen: style.css, dienstbuch.css, werkstatt.css (Patch-Werkstatt)
+    look\             Bilder; look\en mit englischer Aufschrift, look\teil für die Patches
+    js\catalog.js     Flugzeuge, Karten, Auswahllisten
+    js\awards.js      Orden und ihre Regeln
+    js\ranks.js       Dienstgrade und Punkte
+    js\dcs.js         macht aus DCS-Aufzeichnungen Flüge
+    js\stats.js       Statistik
+    js\ziele.js       Zeichen der Zielarten in der Statistik
+    js\records.js     persönliche Rekorde
+    js\weekly.js      Wochenaufträge
+    js\unlocks.js     Freischaltungen für die Akte
+    js\look.js        Bilder der Akte (Dateien in app\look)
+    js\portraits.js   fertige Pilotenbilder
+    js\dcsbilder.js   Bilder der Muster aus der DCS-Installation
+    js\squad.js       Staffel: Pilotendateien schreiben, prüfen und vergleichen
+    js\wappen.js      Staffelwappen
+    js\werkstatt.js   Patch-Werkstatt: Patches aufheben, tragen und verschicken
+    js\studio.js      Patch-Werkstatt: Editor
+    js\patch.js       Patch-Werkstatt: Prüfung, Bilder und Patch-Dateien
+    js\motivliste.js  Patch-Werkstatt: Motive und ihre Namen
+    js\vorlagen.js    Patch-Werkstatt: die acht Vorlagen
+    js\stickerei.js   lässt Wappen und Patches im Hintergrund sticken
+    js\stick\         die Stickerei selbst
+    js\jahr.js        Fliegerjahr und das Bild dazu
+    js\pub.js         Staffelkneipe: Plätze und Einrichtung
+    js\demo.js        Beispielpilot
+    js\nations.js     welche Orden zu welcher Nation gehören
+    js\nationart.js   Orden und Abzeichen der Nationen (Motive in nationmotifs.js)
+    js\art.js         Bänder, Metallglanz und Silhouetten
+    js\ribbons.js     Farben der Ordensbänder
+    js\pendants.js    Anhänger nach echten Vorbildern
+    js\orders.js      eigene Orden am Band
+    js\badges.js      Abzeichen ohne Band
+    js\history.js     historische Orden und Medaillenszenen
+    js\heads.js       Köpfe auf Münzen und Medaillen
+    js\motifs.js      gemeinsame Motive der eigenen Entwürfe
+    js\insignia.js    Rangabzeichen (Bilder in app\look, rank-...)
+    js\forge.js       Bausteine: Relief, Email, Kränze, Schwerter
+    js\symbols.js     gemeinsame Zeichenbausteine
+    js\sprache.js     Umschaltung der Sprache
+    js\en.js          englische Texte
+    js\html.js        kleine Helfer für die Oberfläche
+    js\app.js         Ansichten und Formulare
+  Daten\              deine Daten, entsteht beim ersten Start
+Ein neues Setup überschreibt eigene Änderungen in app\. Hebe dir vorher eine Kopie auf.
