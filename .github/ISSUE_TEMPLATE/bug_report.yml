@@ -28,6 +28,7 @@ body:
     attributes:
       label: Where did it happen?
       options:
+        - Not sure
         - Setup, update or uninstalling
         - DCS import
         - Logbook, hangar or statistics
