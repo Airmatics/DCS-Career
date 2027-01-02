@@ -6,11 +6,11 @@
 
 A free pilot logbook for DCS World. After each mission your flight is added automatically, and your pilot earns points, promotions and medals for it.
 
-DCS Career runs on Windows, in English and German. It needs no account and no internet connection.
+DCS Career runs in Microsoft Edge or Google Chrome on Windows, in English and German. There is no program to download or install, and you need no account.
 
-<a href="../../releases/latest"><img src="docs/images/download.png" width="336" alt="Download DCS Career for Windows"></a>
+<a href="https://airmatics.github.io/DCS-Career/"><img src="docs/images/open.png" width="336" alt="Open DCS Career in your browser"></a>
 
-[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Safety and privacy](#safety-and-privacy) · [Building from source](#building-from-source) · [License](#license)
+[Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Safety and privacy](#safety-and-privacy) · [Source code](#source-code) · [License](#license)
 
 ## Features
 
@@ -54,57 +54,49 @@ DCS Career runs on Windows, in English and German. It needs no account and no in
   </tr>
   <tr>
     <td><img src="docs/images/11-flying-year.jpg" alt="Page of the flying year with the promotion to Lieutenant Colonel and the new medals"><br>The flying year in review</td>
-    <td><img src="docs/images/12-automatic-import.jpg" alt="Window for setting up the import from DCS"><br>Setting up the automatic import</td>
+    <td><img src="docs/images/12-automatic-import.jpg" alt="Window with the three steps for connecting DCS Career to DCS"><br>Connecting DCS Career to DCS</td>
   </tr>
 </table>
 </details>
 
 All pilots and flights in the pictures are made up.
 
-## Installation
+## Getting started
 
-1. Download `DCS-Career-2.0-Portable.zip` from the [latest release](../../releases/latest).
-2. Right-click the ZIP file and choose "Extract All". Put the folder `DCS-Career` in a permanent place, for example "Documents". Do not use `C:\Program Files`, because the program is not allowed to save data there.
-3. Double-click `DCS-Career.exe`. You can switch between English and German at the bottom left.
-4. For the automatic import, click "DCS import" on the left and then "Set up in DCS". Restart DCS once. From then on, new flights appear in the logbook after the mission has ended.
+1. Open [DCS Career](https://airmatics.github.io/DCS-Career/) in Microsoft Edge or Google Chrome and create your pilot. You can switch between English and German at the bottom left.
+2. Click "DCS import" on the left, then "Copy path" and "Choose DCS folder". In the window that opens, paste the path into the address bar at the top, press Enter and confirm the folder. The browser asks whether DCS Career may access it.
+3. Click "Set up in DCS" and restart DCS once. From then on, new flights appear in the logbook shortly after the mission has ended. If DCS Career was closed, it catches up the next time you open it.
+4. Click "Data and backup" and choose a folder for the backup, for example in "Documents". **Your logbook is stored in the browser. If you delete the browser data without a backup, it is gone.**
 
-If you installed version 2.0 with the setup, you do not need to change anything. The program is the same.
+If you like, click "Install as an app" under "Data and backup". DCS Career then gets its own window and icon, and the browser remembers the permission for your folders. Otherwise it may ask again after a restart.
 
-DCS Career was developed and tested on Windows 11. Windows 10 should work as well, but has not been tested. The window is displayed by Microsoft Edge, which is part of Windows, or by Google Chrome.
+There is nothing to update by hand. When a new version is online, DCS Career offers to load it.
 
-To update, close DCS Career and unzip the new version. Then copy the folder `Daten` with your pilots and flights from the old folder next to the new `DCS-Career.exe`.
+### Coming from the Windows program
 
-To remove the program, first remove the script under "DCS import". Then close the program and delete the folder `DCS-Career`. Your pilots and flights are in the subfolder `Daten`, so keep a copy if you still need them. If you used the setup, open Windows Settings > Apps > Installed apps instead.
+Click "Load an existing logbook" on the first page and choose the folder `Daten` of the Windows program. It is only read, not changed. If you already created a pilot, you find the same function under "Data and backup".
 
-### Why there is no setup at the moment
-
-Windows Defender currently flags the setup of version 2.0 as `Trojan:Win32/Wacatac.B!ml`. This is an automatic machine-learning detection and most likely a false positive. It was reported to Microsoft on January 2, 2027, and the review is still in progress.
-
-The ZIP file contains the same program without the setup. Defender did not flag it in tests on January 2, 2027. If your antivirus program reports something, please do not turn it off. Open an [issue](../../issues) instead.
-
-### If Windows shows a warning
-
-The program is not digitally signed. Windows may therefore say "Windows protected your PC" and "Unknown publisher" when you start it. This only means that Windows does not know who published the file.
-
-Check your download before you unzip it. Open PowerShell in the folder with the file and enter:
-
-```powershell
-Get-FileHash .\DCS-Career-2.0-Portable.zip
-```
-
-Compare the value under "Hash" with the SHA-256 value in the [release notes](../../releases/latest). If the values differ, do not use the file. If they match, you have the original file. Whether you trust it is up to you: the complete source code is in this repository, and you can [build the program yourself](#building-from-source). To continue, click "More info" and then "Run anyway".
+If you installed the program with the setup, the browser may not open its folder. In that case, click "Data and backup" and "Open folder" in the Windows program, copy the folder `Daten` to your desktop and choose the copy. The script in DCS stays the same.
 
 ### Good to know
 
+- The automatic import and the backup need Edge or Chrome on a PC. In Firefox and Safari you can only enter flights by hand.
+- The hangar can show the aircraft pictures from your DCS installation. Browsers do not allow access to `C:\Program Files`, so this only works if DCS World is installed somewhere else. Otherwise you see outline drawings or your own screenshots.
 - In multiplayer, the server decides what DCS reports. If something is missing in a flight, you can add it by hand.
 - Emergency landings are not recognized automatically. You set them in the flight yourself.
+- DCS Career was tested on Windows 11 with Edge and Chrome. Windows 10 should work as well, but has not been tested.
+
+### To stop using it
+
+First remove the script under "DCS import". Then uninstall the app, if you installed it, and delete the data of `airmatics.github.io` in the settings of your browser. Your backup folder stays until you delete it.
 
 ## Safety and privacy
 
-- DCS Career needs no administrator rights and downloads nothing.
-- DCS Career does not connect to the internet. It collects no usage data and does not check for updates.
-- The program window talks to a small server inside the program. It only answers requests from your own PC.
-- Your pilots, flights and pictures stay on your PC. The program makes automatic backups of them.
+- DCS Career is a web page. It contains no program file, and it can only open the folders you choose yourself. The browser asks you first.
+- Your pilots, flights and pictures stay on your PC. They are not uploaded.
+- DCS Career collects no usage data. A content security policy blocks connections to other servers.
+- After the first visit it also works without an internet connection.
+- The page is hosted by GitHub. As with any website, GitHub receives your IP address when you open it.
 - If you use a cloud folder for your squadron, the cloud service syncs it, not DCS Career.
 - The files of DCS itself are not changed.
 
@@ -112,44 +104,44 @@ This is what ends up on your PC:
 
 | Location | Content |
 | --- | --- |
-| The folder `DCS-Career`, wherever you put it | The program and its guides. The subfolder `Daten` holds your data. |
+| The storage of your browser | The page itself and your logbook. |
+| `DCS-Career-Sicherung` in the folder you choose | The backup, only if you set it up. It is updated after every change and also keeps older versions. |
 | `Saved Games\DCS\Scripts\Hooks\DCS-Logbuch.lua` | The script that records your flights, only if you use the automatic import. |
-| `Saved Games\DCS\Logbuch` | The recordings. In multiplayer they can contain the names of other players. They stay there when you remove the program, and you may delete them. |
-| `%LOCALAPPDATA%\DCS-Logbuch` | The browser profile of the program window. |
+| `Saved Games\DCS\Logbuch` | The recordings. In multiplayer they can contain the names of other players. You may delete them. |
 
-The setup of version 2.0 puts the program into `%LOCALAPPDATA%\Programs\DCS-Career`. It also adds shortcuts and an entry in the list of installed apps.
+### The earlier Windows program
 
-## Building from source
+Until version 2.0.1, DCS Career was a Windows program. You still find it under [releases](../../releases), and its source code [here](../../tree/v2.0.1). **Some antivirus programs flag it.** Windows Defender reports the setup as `Trojan:Win32/Wacatac.B!ml`, and on January 2, 2027, 7 of 69 scanners on VirusTotal flagged `DCS-Career.exe`. These are generic or automatic detections and most likely false positives. The setup was reported to Microsoft on the same day.
 
-You only need Windows. The build uses the C# compiler of the .NET Framework, which is part of Windows.
+The browser version contains no program file and has the same features, apart from the limit on hangar pictures mentioned [above](#good-to-know). Please use it instead. If your antivirus program reports something there too, do not turn it off. Open an [issue](../../issues) instead.
 
-1. Click "Code" and "Download ZIP" at the top of this page, and unzip the file.
-2. Run `build.cmd`. It creates `DCS-Career.exe` in the same folder, and you can start it right away.
-3. To build the setup as well, right-click `src\setup\setup-bauen.ps1` and choose "Run with PowerShell". You find the setup in the new folder `Weitergeben`.
+## Source code
 
-A program or setup you build yourself has a different checksum from the one in the release, because the compiler writes the time of the build into the file.
+What you see in the folder `docs` is exactly what runs in your browser. Nothing is compiled or hidden.
 
 | Folder | Content |
 | --- | --- |
-| `app` | User interface (JavaScript, CSS, HTML) and its pictures |
-| `src` | Program and setup (C#) |
-| `dcs` | Recording script for DCS (Lua) |
-| `docs` | Pictures for this page |
+| `docs` | The web page (JavaScript, CSS, HTML) and its pictures |
+| `docs/dcs` | Recording script for DCS (Lua) |
+| `docs/images` | Pictures for this description |
+| `tools` | Small helpers for testing and publishing |
 
-The complete guide to the program is in [README.txt](README.txt), in German in [LIESMICH.txt](LIESMICH.txt). The sections about installing and uninstalling describe the setup. Comments in the code and many file names are in German.
+To run it on your own PC, install [Node.js](https://nodejs.org/), download this repository and enter `node tools/server.js`. Then open `http://localhost:47900/DCS-Career/`. After a change, run `node tools/bauen.js` so that the browser notices the new version.
+
+The complete guide is in [README.txt](README.txt), in German in [LIESMICH.txt](LIESMICH.txt). Comments in the code and many file names are in German.
 
 ## Questions and bugs
 
-Please open an [issue](../../issues). Describe what happened and which version you use. You find the version in the program under "Data and backup". Please do not attach your data folder or pilot files, because they contain your flights and names.
+Please open an [issue](../../issues). Describe what happened and which version you use. You find the version under "Data and backup". Please do not attach your backup folder or pilot files, because they contain your flights and names.
 
 If you have found a security problem, please read [SECURITY.md](SECURITY.md) first.
 
 ## License
 
-You may use DCS Career free of charge. The source code is public so that anyone can check what the program does. It is not open source: changed versions may not be published. The details are in [LICENSE.md](LICENSE.md).
+You may use DCS Career free of charge. The source code is public so that anyone can check what it does. It is not open source: changed versions may not be published. The details are in [LICENSE.md](LICENSE.md).
 
 ## Credits and legal note
 
 DCS Career is an unofficial fan project. It is not affiliated with or endorsed by Eagle Dynamics. DCS World is a product of Eagle Dynamics. Trademarks and names belong to their respective owners.
 
-The photos in the program and in the screenshots are public domain images from Wikimedia Commons, most of them by the US military. They do not imply any endorsement by the US military. [README.txt](README.txt) lists the file names under "PICTURE CREDITS". The ready-made pilot portraits were created with AI.
+The photos in DCS Career and in the screenshots are public domain images from Wikimedia Commons, most of them by the US military. They do not imply any endorsement by the US military. [README.txt](README.txt) lists the file names under "PICTURE CREDITS". The ready-made pilot portraits were created with AI.

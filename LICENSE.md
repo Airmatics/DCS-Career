@@ -6,9 +6,9 @@ In short: you may use DCS Career free of charge and read its source code. You ma
 
 ## What you may do
 
-- Download, install and use DCS Career free of charge.
-- Read the source code, build the program from it and change it for your own use.
-- Pass on the original, unchanged setup file free of charge.
+- Open, install and use DCS Career free of charge.
+- Read the source code, run it on your own PC and change it for your own use.
+- Share the link to DCS Career and pass on the original, unchanged files of a release free of charge.
 - Show DCS Career in videos, streams, pictures and articles.
 - Keep, share and publish everything you create with DCS Career, such as your patches, pictures and pilot files.
 

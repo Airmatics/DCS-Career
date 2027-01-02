@@ -7,7 +7,7 @@ body:
       value: |
         Thank you for reporting a problem.
 
-        **Everything you write or attach here is public.** Please do not attach your data folder or pilot files, because they contain your flights and names. If you add a screenshot, check it for private details first.
+        **Everything you write or attach here is public.** Please do not attach your backup folder or pilot files, because they contain your flights and names. If you add a screenshot, check it for private details first.
 
         If you have found a security problem, please follow the [security policy](https://github.com/Airmatics/DCS-Career/security/policy) instead.
 
@@ -29,7 +29,7 @@ body:
       label: Where did it happen?
       options:
         - Not sure
-        - Setup, update or uninstalling
+        - Opening, installing as an app or updating
         - DCS import
         - Logbook, hangar or statistics
         - Ranks, medals or unlocks
@@ -44,8 +44,20 @@ body:
     id: version
     attributes:
       label: Version of DCS Career
-      description: You find it in the program under "Data and backup". If the program does not start, enter the version you downloaded.
-      placeholder: "2.0"
+      description: You find it under "Data and backup". If DCS Career does not open, write "does not open".
+      placeholder: "2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Microsoft Edge
+        - Google Chrome
+        - Another browser
+        - None, I use the earlier Windows program
     validations:
       required: true
 

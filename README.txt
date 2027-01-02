@@ -1,82 +1,55 @@
-﻿DCS CAREER
+DCS CAREER
 ==========
 
-A pilot logbook for DCS World. The program used to be called DCS-Logbuch.
+A pilot logbook for DCS World that runs in your browser.
+Address: https://airmatics.github.io/DCS-Career/
 Unofficial fan project, not affiliated with Eagle Dynamics. See LEGAL NOTE for more.
 Deutsche Anleitung: LIESMICH.txt
 
-Some files and folders have German names, even if you use the program in English. This guide
+Some files and folders have German names, even if you use DCS Career in English. This guide
 explains them where they come up.
 
 
-INSTALLATION
-1. Double-click DCS-Career-Setup.exe. If Windows shows a warning, read the next section first.
-2. Choose "Deutsch" or "English" at the top of the window.
-3. "Import flights from DCS automatically" puts a small script into your DCS folder. If you do
-   not want that, clear the checkbox. Then click "Install".
-4. After that, start DCS Career from the Start menu or with the shortcut on your desktop.
+OPENING DCS CAREER
+1. Open the address above in Microsoft Edge or Google Chrome. There is nothing to download.
+2. Create your pilot, then connect DCS Career to DCS. See AUTOMATIC IMPORT FROM DCS.
+3. Choose a folder for the backup. See DATA AND BACKUP.
 
-The program is called DCS-Career.exe and is located in %LOCALAPPDATA%\Programs\DCS-Career.
-It is installed only for your Windows account and needs no administrator rights.
-The window uses Microsoft Edge, which is included in Windows (or Chrome if Edge is missing).
-The program can only be reached from this PC and needs no internet connection.
-
-New version: close DCS Career, wait a moment and run the new setup. Your pilots and flights
-are kept. To see which version you have, click "Data and backup" on the left.
-Uninstalling: Windows Settings > Apps > Installed apps > DCS Career. This also removes the
-script from DCS. You are asked whether to delete your pilots, flights and pictures as well.
+As an app: "Data and backup" > "Install as an app" gives DCS Career its own window and icon. The
+browser then also remembers the permission for your folders. If the button is missing, the app
+is already installed or your browser does not offer it at the moment.
+Without internet: after the first visit the page is stored on your PC and also opens offline.
+New version: DCS Career tells you when there is one. Click "Load now".
+Other browsers: Firefox and Safari cannot open folders. There is no import and no backup there.
 
 
-WINDOWS WARNING
-The setup is not digitally signed. When you start it, Windows SmartScreen may therefore say
-"Windows protected your PC" and "Unknown publisher". This only means that Windows does not know
-the publisher. Whether you trust the source is up to you.
-1. Compare the checksum first. It is in the file "Pruefsumme - Checksum.txt". Open the folder
-   with the setup in File Explorer, click the address bar at the top, type powershell and press
-   Enter. Then enter:
-     Get-FileHash .\DCS-Career-Setup.exe
-2. If the value under "Hash" does not match the one in the file, do not run the setup.
-3. If it matches and you trust the source, click "More info" and then "Run anyway".
-The checksum shows whether the file reached you unchanged. It does not show whether you can
-trust the source.
-If your antivirus program reports something, do not simply turn it off. Compare the checksum,
-and if in doubt, do not run the setup.
-
-The setup needs no administrator rights and downloads nothing. After installation, the complete
-source code is in the folders src, app and dcs. The program can only be reached from your own
-PC and sends nothing to the internet. If you use a cloud folder for your squadron, the cloud
-service syncs it, not DCS Career.
+PERMISSION FOR YOUR FOLDERS
+DCS Career can only open folders you have chosen yourself. After a restart the browser may want
+to hear again that this is all right. A yellow bar then appears at the top with the button
+"Allow access". Until you click it, no flights are imported and no backup is written. Nothing
+gets lost, it is all caught up afterwards.
 
 
-STILL HAVE THE OLD DCS-LOGBUCH INSTALLED?
-Just run the new setup. It updates the old installation in place.
-- Pilots, flights and pictures are kept.
-- The old shortcut is replaced by "DCS Career".
-- The folder is still called %LOCALAPPDATA%\Programs\DCS-Logbuch.
-- The recording script in DCS is still called DCS-Logbuch.lua.
-If you ran the old logbook from a folder of your own, without a setup, the new setup does not
-find it. In that case, install DCS Career, close both programs and copy the folder "Daten"
-(your data) from the old folder next to the new DCS-Career.exe.
-
-
-WITHOUT THE SETUP
-If you have the whole program folder, you do not need the setup.
-1. Put the folder in a permanent place, for example "Documents". Do not use "C:\Program Files",
-   the program is not allowed to save data there. The folder can have any name you like.
-2. Double-click DCS-Career.exe. Keep everything in the folder together.
-3. Optional: right-click the EXE > Show more options > Send to > Desktop.
+COMING FROM THE WINDOWS PROGRAM
+Until version 2.0.1, DCS Career was a Windows program. To take your pilots with you:
+1. Click "Load an existing logbook" on the first page. If you already have a pilot here, click
+   "Data and backup" > "Choose folder and load".
+2. Choose the folder "Daten" next to DCS-Career.exe. It is only read, not changed.
+If you installed the program with the setup, the browser may not open its folder. In the Windows
+program, click "Data and backup" > "Open folder", copy the folder "Daten" to your desktop and
+choose the copy.
+The two versions keep separate logbooks. Flights you log in one do not appear in the other, but
+both import the same flights from DCS.
 
 
 LANGUAGE
-DCS Career is available in German and English. You choose the language at the top of the setup
-window and can change it at any time in the program with "Deutsch" and "English" at the bottom
-left. If you do not choose, the program follows Windows: German on a German Windows, otherwise
-English.
-- The choice is stored in sprache.txt next to the EXE.
+DCS Career is available in German and English. You can change the language at any time with
+"Deutsch" and "English" at the bottom left. If you do not choose, it follows your browser: German
+in a German browser, otherwise English.
 - It does not change your pilots and flights. Friends who use different languages can still
   exchange pilots.
-- The English texts are in app\js\en.js, the switching in app\js\sprache.js and pictures with
-  English lettering in app\look\en.
+- The English texts are in docs/js/en.js, the switching in docs/js/sprache.js and pictures with
+  English lettering in docs/look/en.
 
 
 FIRST STEPS
@@ -91,13 +64,18 @@ delete it at any time.
 PILOT PICTURE
 Under "Create pilot" and "Edit profile" you can choose from eight ready-made pictures, from
 World War I to today, and the drawing. You can also use your own picture: click the picture
-field or drag the file into it. The list of ready-made pictures is in app\js\portraits.js.
+field or drag the file into it. The list of ready-made pictures is in docs/js/portraits.js.
 
 
 AUTOMATIC IMPORT FROM DCS
 A small script in DCS records your flights, in single-player and multiplayer.
-Setting it up: leave the checkbox ticked during installation, or later click "DCS import" on
-the left in the program and then "Set up in DCS". After that, restart DCS.
+Setting it up:
+1. Click "DCS import" on the left, then "Copy path" and "Choose DCS folder".
+2. In the window that opens, click the address bar at the top, paste the path with Ctrl+V, press
+   Enter and confirm the folder. The browser asks whether DCS Career may access it.
+3. Click "Set up in DCS". After that, restart DCS.
+If that does not work, you can download the script there and copy it yourself to
+Saved Games\DCS\Scripts\Hooks.
 - Flights are entered after the mission has ended. If the logbook was closed, it catches up the
   next time you open it.
 - A flight lasts from the first takeoff until you eject, the aircraft is lost or the mission
@@ -126,7 +104,7 @@ MEDALS
 - Medals with a ribbon appear in the ribbon rack, badges without a ribbon only under "Medals".
 - Historical medals can only be earned in historical aircraft, for example World War II medals
   in the Bf 109, Fw 190, Spitfire, Mosquito, P-47, P-51, TF-51, F4U and I-16. The aircraft are
-  listed under ERAS in app\js\catalog.js.
+  listed under ERAS in docs/js/catalog.js.
 
 
 MEDALS OF THE NATIONS
@@ -139,7 +117,7 @@ pilot the Victoria Cross, an American pilot the Medal of Honor.
 - You see your friends with the medals of their own nation.
 - Where no real counterpart exists, the medal is designed in the style of the nation. This is
   noted on the medal.
-The assignment is in app\js\nations.js.
+The assignment is in docs/js/nations.js.
 
 
 RANK
@@ -150,14 +128,16 @@ You get points for flight time (10 per hour), safe flights (5), kills (1 to 12 p
 medals (5 to 200). Click the rank to see the whole career.
 Rough guide for the US Air Force: Captain after about 125 hours, Lieutenant Colonel after about
 500 hours.
-Faster or slower: lower or raise CAREER_POINTS in app\js\ranks.js.
+Faster or slower: in your own copy, lower or raise CAREER_POINTS in docs/js/ranks.js.
 If you do not want to begin as a cadet, change "Starts as" in the profile.
 
 
 PICTURES IN THE HANGAR
-If DCS is installed on this PC, the hangar shows an in-game picture or the drawing from your
-DCS installation for each aircraft, also with Steam. The pictures are only displayed, not
-copied. Which ones exist depends on your modules. Without DCS you see an outline drawing.
+The hangar can show an in-game picture or the drawing from your DCS installation for each
+aircraft. Click "DCS import" > "Choose DCS World folder" and choose the folder in which DCS World
+is installed. The pictures are only displayed, not copied. Which ones exist depends on your
+modules. Browsers do not allow access to C:\Program Files. If DCS is installed there, you see an
+outline drawing instead.
 Aircraft with a picture come first, then the drawings. With two or more aircraft you can sort
 them differently, for example by hours, kills or last flown, and filter by jet, helicopter,
 propeller or transport. With seven or more there is also a search field.
@@ -166,12 +146,11 @@ comes first.
 
 
 CUSTOMIZING YOUR FILE
-Your file is the area at the top of the program with your picture, callsign, rank and ribbons.
+Your file is the area at the top of the page with your picture, callsign, rank and ribbons.
 Promotions and medals unlock frames, patches, callsign titles and backgrounds for it.
 To choose: click the pilot picture or "Customize file". Locked items show what you need for
 them. What a rank brings is shown in the career, what a medal brings is shown with the medal.
-The pictures are in app\look and can be replaced with your own files of the same name.
-The rules are in app\js\unlocks.js.
+The pictures are in docs/look, the rules in docs/js/unlocks.js.
 Your own patches from the Patch Workshop can be chosen here too, they are always unlocked.
 
 
@@ -200,8 +179,8 @@ Click a finished patch to see what you can do with it:
 - Send it as a picture: save or copy it as a PNG, for example for Discord.
 - Send it as a patch file (ending in .dcspatch): your friend loads it in their Patch Workshop
   with "Open patch file" or drags it into the window, and can then keep working on the patch.
-Files: the editor is in app\js\studio.js, motifs and names in app\js\motivliste.js, checks and
-pictures in app\js\patch.js, the embroidery in app\js\stick, preview pictures in app\look\teil.
+Files: the editor is in docs/js/studio.js, motifs and names in docs/js/motivliste.js, checks and
+pictures in docs/js/patch.js, the embroidery in docs/js/stick, preview pictures in docs/look/teil.
 
 
 PICTURE CREDITS
@@ -259,7 +238,7 @@ WEEKLY ORDERS
 Every week, starting on Monday, you get three orders based on your recent flights. You find
 them in the overview. Each completed order counts as a medal and brings points, and all three
 together bring one more. There is also a goal for the whole squadron, and at least two of you
-have to contribute to it. The tasks are in app\js\weekly.js.
+have to contribute to it. The tasks are in docs/js/weekly.js.
 
 
 CHALLENGE COINS
@@ -271,7 +250,7 @@ squadron bar. Click a coin to see which flight earned it.
 - With all 12: the background "The Collection" and two officer's sabers for the bar.
 - Three coins are secret. Until you have one, it only says "Classified" and gives a hint.
 - Each coin brings 15 career points, once.
-The rules are in app\js\awards.js. Careful: the secret ones are in there too.
+The rules are in docs/js/awards.js. Careful: the secret ones are in there too.
 
 
 FLYING YEAR
@@ -284,7 +263,7 @@ RECORDS
 Under "Statistics" you find your personal bests: longest flight, most kills in one flight,
 longest streak without a loss and more. With the selection above them you can limit them to a
 single aircraft. If you break a record, the logbook tells you after the flight. Training
-flights do not count toward kill records. The rules are in app\js\records.js.
+flights do not count toward kill records. The rules are in docs/js/records.js.
 Below that, a table compares all aircraft. Click a column to sort by it, click again to reverse
 the order.
 
@@ -299,33 +278,22 @@ ends it. The sign shows the squadron from the pilot profile.
 
 
 DATA AND BACKUP
-Everything is in the subfolder "Daten" (data) next to DCS-Career.exe. To open it, click
-"Data and backup" on the left in the program, then "Open folder".
+Your logbook is in the storage of your browser on this PC. If you delete the browser data, it is
+gone. That is why you should choose a backup folder: "Data and backup" > "Choose folder", for
+example in "Documents". After every change, DCS Career writes a copy into the subfolder
+"DCS-Career-Sicherung" (Sicherung = backup):
   data.json      all pilots, flights, your own patches and settings
   bilder\        uploaded pictures
-  sicherungen\   automatic backups (the last 40)
+  sicherungen\   older versions (the last 40)
   freunde\       your friends' pilot files that you opened by hand
-  staffel.json   the shared folder you chose
-A backup is made before the first change of a day and before a pilot is deleted.
 
-Backup: close the program and copy the folder "Daten".
-Moving to another PC: install DCS Career there and, with the program closed, put the folder
-"Daten" next to DCS-Career.exe.
-Restoring a backup: close the program, rename the existing data.json, copy the file you want
-from "sicherungen" to "Daten" and rename it to data.json.
+Loading a backup or moving to another PC: open DCS Career there, click "Load an existing
+logbook" and choose the backup folder.
+Going back to an older version: "Data and backup" > "Older versions" > "Restore".
+Each browser has its own storage. A logbook in Edge does not appear in Chrome.
 
-
-PASSING IT ON AND PUTTING IT ONLINE
-This section is for anyone who offers DCS Career for download themselves.
-- Upload only the two files from the folder "Weitergeben": DCS-Career-Setup.exe and
-  "Pruefsumme - Checksum.txt".
-- Never upload the whole program folder. It contains the folder "Daten" with your pilots,
-  flights and pictures.
-- The setup contains none of your data. It packs the program, the two guides and the folders
-  app, dcs and src. Files of your own that you put into these folders are included.
-- The name of your account on the upload site may be visible to others.
-- You build both files with src\setup\setup-bauen.ps1 (right-click > Run with PowerShell).
-  Every new setup has a new checksum, so always upload both together.
+To stop using DCS Career: remove the script under "DCS import", uninstall the app if you
+installed it, and delete the data of airmatics.github.io in the settings of your browser.
 
 
 LEGAL NOTE
@@ -335,56 +303,65 @@ belong to their respective owners.
 
 
 FILES AND FOLDERS
-  DCS-Career.exe      the program (local server and window)
-  Deinstallieren.exe  uninstaller (only after installing with the setup)
-  sprache.txt         the chosen language
-  build.cmd           rebuilds the EXE, only needed after changes in src\
-  dcs\                recording script for DCS
-  src\                source code of the EXE
-  src\setup\          installer; setup-bauen.ps1 builds it into Weitergeben\ (without data)
-  app\                user interface; changes take effect after a restart
-    css\              appearance: style.css, dienstbuch.css, werkstatt.css (Patch Workshop)
-    look\             pictures; look\en with English lettering, look\teil for the patches
-    js\catalog.js     aircraft, maps, selection lists
-    js\awards.js      medals and their rules
-    js\ranks.js       ranks and points
-    js\dcs.js         turns DCS recordings into flights
-    js\stats.js       statistics
-    js\ziele.js       symbols for target types in the statistics
-    js\records.js     personal records
-    js\weekly.js      weekly orders
-    js\unlocks.js     unlocks for your file
-    js\look.js        pictures of your file (files in app\look)
-    js\portraits.js   ready-made pilot pictures
-    js\dcsbilder.js   aircraft pictures from the DCS installation
-    js\squad.js       squadron: writes, checks and compares pilot files
-    js\wappen.js      squadron crest
-    js\werkstatt.js   Patch Workshop: keeping, wearing and sending patches
-    js\studio.js      Patch Workshop: editor
-    js\patch.js       Patch Workshop: checks, pictures and patch files
-    js\motivliste.js  Patch Workshop: motifs and their names
-    js\vorlagen.js    Patch Workshop: the eight templates
-    js\stickerei.js   runs the embroidery of crests and patches in the background
-    js\stick\         the embroidery itself
-    js\jahr.js        flying year and its picture
-    js\pub.js         squadron bar: places and furnishings
-    js\demo.js        sample pilot
-    js\nations.js     which medals belong to which nation
-    js\nationart.js   medals and badges of the nations (emblems in nationmotifs.js)
-    js\art.js         ribbons, metallic shine and silhouettes
-    js\ribbons.js     colors of the medal ribbons
-    js\pendants.js    medal pendants modeled on real ones
-    js\orders.js      original medals with a ribbon
-    js\badges.js      badges without a ribbon
-    js\history.js     historical medals and medal scenes
-    js\heads.js       heads on coins and medals
-    js\motifs.js      shared emblems of the original designs
-    js\insignia.js    rank insignia (pictures in app\look, rank-...)
-    js\forge.js       building blocks: relief, enamel, wreaths, swords
-    js\symbols.js     shared drawing elements
-    js\sprache.js     language switching
-    js\en.js          English texts
-    js\html.js        small helpers for the user interface
-    js\app.js         views and forms
-  Daten\              your data, created on the first start
-A new setup overwrites your own changes in app\. Keep a copy beforehand.
+  docs/                 the web page, exactly as it runs in your browser
+    index.html          start page
+    sw.js               keeps the page ready for use without internet (written by tools/bauen.js)
+    css/                appearance: style.css, dienstbuch.css, werkstatt.css (Patch Workshop)
+    dcs/                recording script for DCS
+    images/             pictures for the description on GitHub
+    look/               pictures; look/en with English lettering, look/teil for the patches
+    js/app.js           views and forms
+    js/programm.js      takes the place of the earlier Windows program
+    js/lager.js         storage in the browser
+    js/ordner.js        choosing folders and the permission for them
+    js/aufnahmen.js     finds and reads the recordings, sets up the script in DCS
+    js/sicherung.js     backup and loading a logbook
+    js/austausch.js     shared folder and pilot files of your friends
+    js/catalog.js       aircraft, maps, selection lists
+    js/awards.js        medals and their rules
+    js/ranks.js         ranks and points
+    js/dcs.js           turns DCS recordings into flights
+    js/stats.js         statistics
+    js/ziele.js         symbols for target types in the statistics
+    js/records.js       personal records
+    js/weekly.js        weekly orders
+    js/unlocks.js       unlocks for your file
+    js/look.js          pictures of your file (files in docs/look)
+    js/portraits.js     ready-made pilot pictures
+    js/dcsbilder.js     aircraft pictures from the DCS installation
+    js/squad.js         squadron: writes, checks and compares pilot files
+    js/wappen.js        squadron crest
+    js/werkstatt.js     Patch Workshop: keeping, wearing and sending patches
+    js/studio.js        Patch Workshop: editor
+    js/patch.js         Patch Workshop: checks, pictures and patch files
+    js/motivliste.js    Patch Workshop: motifs and their names
+    js/vorlagen.js      Patch Workshop: the eight templates
+    js/stickerei.js     runs the embroidery of crests and patches in the background
+    js/stick/           the embroidery itself
+    js/jahr.js          flying year and its picture
+    js/pub.js           squadron bar: places and furnishings
+    js/demo.js          sample pilot
+    js/nations.js       which medals belong to which nation
+    js/nationart.js     medals and badges of the nations (emblems in nationmotifs.js)
+    js/art.js           ribbons, metallic shine and silhouettes
+    js/ribbons.js       colors of the medal ribbons
+    js/pendants.js      medal pendants modeled on real ones
+    js/orders.js        original medals with a ribbon
+    js/badges.js        badges without a ribbon
+    js/history.js       historical medals and medal scenes
+    js/heads.js         heads on coins and medals
+    js/motifs.js        shared emblems of the original designs
+    js/insignia.js      rank insignia (pictures in docs/look, rank-...)
+    js/forge.js         building blocks: relief, enamel, wreaths, swords
+    js/symbols.js       shared drawing elements
+    js/sprache.js       language switching
+    js/en.js            English texts
+    js/html.js          small helpers for the user interface
+  tools/server.js       shows the page on your own PC for testing
+  tools/bauen.js        run it after every change
+
+YOUR OWN COPY
+You may change DCS Career for your own use, for example the points for a promotion. Download the
+files from GitHub, install Node.js and enter "node tools/server.js" in the folder. Then open
+http://localhost:47900/DCS-Career/. After each change, run "node tools/bauen.js".
+Your own copy has its own logbook. See LICENSE.md for what you may pass on.

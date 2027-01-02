@@ -1,79 +1,52 @@
-﻿DCS CAREER
+DCS CAREER
 ==========
 
-Ein Pilotenlogbuch für DCS World. Früher hieß das Programm DCS-Logbuch.
+Ein Pilotenlogbuch für DCS World, das im Browser läuft.
+Adresse: https://airmatics.github.io/DCS-Career/
 Inoffizielles Fanprojekt, nicht mit Eagle Dynamics verbunden. Mehr dazu unter HINWEIS.
 English version of this guide: README.txt
 
 
-INSTALLIEREN
-1. DCS-Career-Setup.exe doppelklicken. Warnt Windows davor, lies zuerst den nächsten Abschnitt.
-2. Oben im Fenster "Deutsch" oder "English" wählen.
-3. "Flüge automatisch aus DCS übernehmen" legt ein kleines Skript in deinen DCS-Ordner. Willst
-   du das nicht, nimm den Haken heraus. Dann auf "Installieren" klicken.
-4. Danach startest du DCS Career über das Startmenü oder die Verknüpfung auf dem Desktop.
+DCS CAREER ÖFFNEN
+1. Die Adresse oben in Microsoft Edge oder Google Chrome öffnen. Herunterladen musst du nichts.
+2. Piloten anlegen und DCS Career mit DCS verbinden. Siehe AUTOMATISCHE ÜBERNAHME AUS DCS.
+3. Einen Ordner für die Sicherung wählen. Siehe DATEN UND SICHERUNG.
 
-Das Programm heißt DCS-Career.exe und liegt unter %LOCALAPPDATA%\Programs\DCS-Career.
-Es wird nur für dein Windows-Konto installiert und braucht keine Administratorrechte.
-Das Fenster nutzt das in Windows enthaltene Microsoft Edge (ersatzweise Chrome).
-Das Programm ist nur auf diesem PC erreichbar und braucht kein Internet.
-
-Neue Version: DCS Career schließen, kurz warten und das neue Setup starten. Piloten und Flüge
-bleiben erhalten. Welche Version du hast, steht links unter "Daten und Sicherung".
-Entfernen: Windows-Einstellungen > Apps > Installierte Apps > DCS Career. Dabei wird auch das
-Skript aus DCS entfernt. Ob deine Piloten, Flüge und Bilder gelöscht werden, wirst du gefragt.
+Als App: "Daten und Sicherung" > "Als App installieren" gibt DCS Career ein eigenes Fenster und
+ein Symbol. Der Browser merkt sich dann auch die Erlaubnis für deine Ordner. Fehlt der Knopf, ist
+die App schon installiert, oder dein Browser bietet es gerade nicht an.
+Ohne Internet: Nach dem ersten Besuch liegt die Seite auf deinem PC und öffnet sich auch offline.
+Neue Version: DCS Career meldet sich, wenn es eine gibt. Klick dann auf "Jetzt laden".
+Andere Browser: Firefox und Safari können keine Ordner öffnen. Übernahme und Sicherung fehlen dort.
 
 
-WARNUNG VON WINDOWS
-Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb beim Start melden:
-"Der Computer wurde durch Windows geschützt" und "Unbekannter Herausgeber". Das sagt nur, dass
-Windows den Herausgeber nicht kennt. Ob du der Quelle vertraust, entscheidest du selbst.
-1. Vergleiche zuerst die Prüfsumme. Sie steht in der Datei "Pruefsumme - Checksum.txt".
-   Öffne im Explorer den Ordner mit dem Setup, klicke oben in die Adresszeile, tippe powershell
-   und drücke Enter. Gib dann ein:
-     Get-FileHash .\DCS-Career-Setup.exe
-2. Stimmt der Wert unter "Hash" nicht mit dem in der Datei überein, starte das Setup nicht.
-3. Stimmt er überein und vertraust du der Quelle, klicke auf "Weitere Informationen" und dann
-   auf "Trotzdem ausführen".
-Die Prüfsumme zeigt, ob die Datei unverändert bei dir angekommen ist. Ob du der Quelle
-vertrauen kannst, zeigt sie nicht.
-Meldet dein Virenschutzprogramm etwas, schalte es nicht einfach ab. Vergleiche die Prüfsumme
-und starte das Setup im Zweifel nicht.
-
-Das Setup braucht keine Administratorrechte und lädt nichts nach. Der komplette Quelltext liegt
-nach dem Installieren in den Ordnern src, app und dcs. Das Programm ist nur auf deinem eigenen
-PC erreichbar und sendet nichts ins Internet. Nutzt du für die Staffel einen Cloud-Ordner,
-gleicht ihn der Cloud-Dienst ab, nicht DCS Career.
+ERLAUBNIS FÜR DEINE ORDNER
+DCS Career kann nur Ordner öffnen, die du selbst ausgewählt hast. Nach einem Neustart will der
+Browser manchmal noch einmal wissen, ob das in Ordnung ist. Dann erscheint oben eine gelbe Leiste
+mit dem Knopf "Zugriff erlauben". Bis du darauf klickst, werden keine Flüge übernommen und keine
+Sicherungen geschrieben. Verloren geht nichts, es wird danach nachgeholt.
 
 
-NOCH DAS ALTE DCS-LOGBUCH INSTALLIERT?
-Einfach das neue Setup starten. Es aktualisiert die alte Installation an ihrem Platz.
-- Piloten, Flüge und Bilder bleiben erhalten.
-- Die alte Verknüpfung wird durch "DCS Career" ersetzt.
-- Der Ordner heißt weiter %LOCALAPPDATA%\Programs\DCS-Logbuch.
-- Das Aufzeichnungsskript in DCS heißt weiter DCS-Logbuch.lua.
-Hast du das alte Logbuch ohne Setup aus einem eigenen Ordner gestartet, findet das neue Setup
-ihn nicht. Schließe dann nach dem Installieren beide Programme und kopiere den Ordner "Daten"
-aus dem alten Ordner neben die neue DCS-Career.exe.
-
-
-OHNE SETUP
-Hast du den ganzen Programmordner, brauchst du kein Setup.
-1. Den Ordner an einen festen Platz legen, z. B. nach "Dokumente". Nicht unter "C:\Programme",
-   dort darf das Programm keine Daten speichern. Der Ordner darf heißen, wie du willst.
-2. DCS-Career.exe doppelklicken. Der Inhalt des Ordners muss zusammenbleiben.
-3. Optional: Rechtsklick auf die EXE > Weitere Optionen anzeigen > Senden an > Desktop.
+UMZUG VOM WINDOWS-PROGRAMM
+Bis Version 2.0.1 war DCS Career ein Windows-Programm. So nimmst du deine Piloten mit:
+1. Auf der ersten Seite auf "Vorhandenes Logbuch laden" klicken. Gibt es hier schon einen
+   Piloten, dann auf "Daten und Sicherung" > "Ordner auswählen und laden".
+2. Den Ordner "Daten" neben der DCS-Career.exe wählen. Er wird nur gelesen, nicht verändert.
+Hast du das Programm mit dem Setup installiert, darf der Browser dessen Ordner nicht öffnen.
+Klick im Windows-Programm auf "Daten und Sicherung" > "Ordner öffnen", kopiere den Ordner "Daten"
+auf den Desktop und wähle die Kopie.
+Beide Fassungen führen getrennte Logbücher. Was du in der einen einträgst, erscheint nicht in der
+anderen. Flüge aus DCS übernehmen aber beide.
 
 
 SPRACHE
-DCS Career gibt es auf Deutsch und Englisch. Du wählst die Sprache oben im Setup-Fenster und
-später jederzeit im Programm links unten mit "Deutsch" und "English". Ohne Auswahl gilt die
-Sprache von Windows: Deutsch bei deutschem Windows, sonst Englisch.
-- Die Wahl steht in sprache.txt neben der EXE.
+DCS Career gibt es auf Deutsch und Englisch. Du wechselst die Sprache jederzeit links unten mit
+"Deutsch" und "English". Ohne Auswahl gilt die Sprache des Browsers: Deutsch bei deutschem
+Browser, sonst Englisch.
 - Piloten und Flüge ändern sich dadurch nicht. Freunde mit verschiedenen Sprachen können sich
   trotzdem austauschen.
-- Die englischen Texte stehen in app\js\en.js, die Umschaltung in app\js\sprache.js, Bilder mit
-  englischer Aufschrift in app\look\en.
+- Die englischen Texte stehen in docs/js/en.js, die Umschaltung in docs/js/sprache.js, Bilder mit
+  englischer Aufschrift in docs/look/en.
 
 
 ERSTE SCHRITTE
@@ -88,13 +61,18 @@ kannst ihn jederzeit löschen.
 PILOTENBILD
 Unter "Pilot anlegen" und "Profil bearbeiten" stehen acht fertige Bilder zur Auswahl, vom
 Ersten Weltkrieg bis heute, und die Zeichnung. Ein eigenes Bild geht auch: ins Bildfeld klicken
-oder die Datei hineinziehen. Die Liste der fertigen Bilder steht in app\js\portraits.js.
+oder die Datei hineinziehen. Die Liste der fertigen Bilder steht in docs/js/portraits.js.
 
 
 AUTOMATISCHE ÜBERNAHME AUS DCS
 Ein kleines Skript in DCS schreibt deine Flüge mit, im Einzelspieler und im Mehrspieler.
-Einrichten: beim Installieren den Haken gesetzt lassen oder später im Programm links
-"DCS-Übernahme" > "In DCS einrichten". Danach DCS neu starten.
+Einrichten:
+1. Links auf "DCS-Übernahme" klicken, dann auf "Pfad kopieren" und "DCS-Ordner wählen".
+2. Im Fenster, das aufgeht, oben in die Adresszeile klicken, den Pfad mit Strg+V einfügen, Enter
+   drücken und den Ordner bestätigen. Der Browser fragt, ob DCS Career darauf zugreifen darf.
+3. Auf "In DCS einrichten" klicken. Danach DCS neu starten.
+Klappt das nicht, kannst du das Skript dort herunterladen und selbst nach
+Gespeicherte Spiele\DCS\Scripts\Hooks kopieren.
 - Eingetragen wird nach dem Missionsende. War das Logbuch zu, holt es die Flüge beim
   nächsten Öffnen nach.
 - Ein Flug reicht vom ersten Start bis zum Aussteigen, Verlust oder Missionsende.
@@ -122,7 +100,7 @@ ORDEN
 - Orden mit Band erscheinen in der Ordensspange, Abzeichen ohne Band nur unter "Orden".
 - Historische Orden gibt es nur mit historischen Mustern, zum Beispiel Weltkriegsorden mit
   Bf 109, Fw 190, Spitfire, Mosquito, P-47, P-51, TF-51, F4U und I-16. Die Muster stehen
-  unter ERAS in app\js\catalog.js.
+  unter ERAS in docs/js/catalog.js.
 
 
 ORDEN DER NATIONEN
@@ -135,7 +113,7 @@ Tapferkeit, ein britischer das Victoria Cross, ein amerikanischer die Medal of H
 - Freunde siehst du mit den Orden ihrer eigenen Nation.
 - Wo es kein echtes Vorbild gibt, ist der Orden im Stil der Nation entworfen. Das steht beim
   Orden.
-Die Zuordnung steht in app\js\nations.js.
+Die Zuordnung steht in docs/js/nations.js.
 
 
 RANG
@@ -145,14 +123,16 @@ Royal Air Force, Frankreich und Russland/Sowjetunion.
 Punkte gibt es für Flugzeit (10 je Stunde), sichere Flüge (5), Abschüsse (1 bis 12 je Ziel)
 und Orden (5 bis 200). Ein Klick auf den Rang zeigt die ganze Laufbahn.
 Richtwert US Air Force: Captain nach etwa 125, Lieutenant Colonel nach etwa 500 Stunden.
-Schneller oder langsamer: CAREER_POINTS in app\js\ranks.js verkleinern oder vergrößern.
+Schneller oder langsamer: in der eigenen Kopie CAREER_POINTS in docs/js/ranks.js ändern.
 Wer nicht als Anwärter beginnen will, stellt im Profil "Startet als" um.
 
 
 BILDER IM HANGAR
-Ist DCS auf dem PC installiert, zeigt der Hangar zu jedem Muster ein Spielbild oder die
-Zeichnung aus deiner DCS-Installation, auch bei Steam. Die Bilder werden nur angezeigt, nicht
-kopiert. Welche es gibt, hängt von deinen Modulen ab. Ohne DCS erscheint eine Umrisszeichnung.
+Der Hangar kann zu jedem Muster ein Spielbild oder die Zeichnung aus deiner DCS-Installation
+zeigen. Klick auf "DCS-Übernahme" > "DCS-Programmordner wählen" und nimm den Ordner, in dem DCS
+World installiert ist. Die Bilder werden nur angezeigt, nicht kopiert. Welche es gibt, hängt von
+deinen Modulen ab. Auf C:\Programme lassen Browser keinen Zugriff zu. Liegt DCS dort, erscheint
+eine Umrisszeichnung.
 Muster mit Bild stehen vorn, danach kommen die Zeichnungen. Ab zwei Mustern kannst du anders
 sortieren, zum Beispiel nach Stunden, Kills oder zuletzt geflogen, und nach Jet, Hubschrauber,
 Propeller oder Transport filtern. Ab sieben Mustern gibt es dazu ein Suchfeld.
@@ -160,12 +140,11 @@ Eigener Screenshot: im Hangar "Bearbeiten" und das Bild ins Feld ziehen, es hat 
 
 
 AKTE GESTALTEN
-Deine Akte ist der Bereich oben im Programm mit Bild, Callsign, Rang und Ordensspange.
+Deine Akte ist der Bereich oben auf der Seite mit Bild, Callsign, Rang und Ordensspange.
 Beförderungen und Orden schalten Rahmen, Patches, Rufzeichen-Titel und Hintergründe frei.
 Auswählen: auf das Pilotenbild oder "Akte gestalten" klicken. Gesperrte Teile zeigen, was
 dafür nötig ist. Was ein Dienstgrad bringt, steht in der Laufbahn, was ein Orden bringt,
-beim Orden selbst. Die Bilder liegen in app\look und lassen sich durch eigene Dateien
-mit gleichem Namen ersetzen. Die Regeln stehen in app\js\unlocks.js.
+beim Orden selbst. Die Bilder liegen in docs/look, die Regeln stehen in docs/js/unlocks.js.
 Eigene Patches aus der Patch-Werkstatt stehen hier auch zur Auswahl, sie sind immer frei.
 
 
@@ -196,9 +175,9 @@ Ein Klick auf einen fertigen Patch zeigt, was du damit machen kannst:
 - Als Patch-Datei verschicken (Endung .dcspatch): Dein Freund lädt sie in seiner
   Patch-Werkstatt mit "Patch-Datei öffnen" oder zieht sie ins Fenster. Er kann den Patch dann
   auch weiter bearbeiten.
-Dateien: Der Editor steht in app\js\studio.js, Motive und Namen in app\js\motivliste.js,
-Prüfung und Bilder in app\js\patch.js, die Stickerei in app\js\stick, Vorschaubilder in
-app\look\teil.
+Dateien: Der Editor steht in docs/js/studio.js, Motive und Namen in docs/js/motivliste.js,
+Prüfung und Bilder in docs/js/patch.js, die Stickerei in docs/js/stick, Vorschaubilder in
+docs/look/teil.
 
 
 BILDNACHWEIS
@@ -255,7 +234,7 @@ WOCHENAUFTRÄGE
 Jede Woche ab Montag bekommst du drei Befehle, abgestimmt auf deine letzten Flüge. Sie stehen
 auf der Übersicht. Jeder erfüllte Befehl zählt als Orden und bringt Punkte, alle drei zusammen
 einen weiteren. Dazu kommt ein Ziel für die ganze Staffel, für das ihr mindestens zu zweit
-etwas beitragen müsst. Die Aufgaben stehen in app\js\weekly.js.
+etwas beitragen müsst. Die Aufgaben stehen in docs/js/weekly.js.
 
 
 CHALLENGE COINS
@@ -267,7 +246,7 @@ in der Münzleiste. Ein Klick auf eine Münze zeigt, mit welchem Flug du sie ver
 - Mit allen 12: Hintergrund "Die Sammlung" und zwei Offizierssäbel für die Kneipe.
 - Drei Münzen sind geheim. Bis du sie hast, steht dort nur "Verschlusssache" und ein Hinweis.
 - Eine Münze bringt einmalig 15 Laufbahnpunkte.
-Die Regeln stehen in app\js\awards.js. Achtung: Dort stehen auch die geheimen.
+Die Regeln stehen in docs/js/awards.js. Achtung: Dort stehen auch die geheimen.
 
 
 FLIEGERJAHR
@@ -280,7 +259,7 @@ REKORDE
 Unter "Statistik" stehen deine persönlichen Bestwerte: längster Flug, meiste Abschüsse in
 einem Flug, längste Serie ohne Verlust und mehr. Mit der Auswahl darüber gelten sie für ein
 einzelnes Muster. Brichst du einen Rekord, meldet das Logbuch es nach dem Flug.
-Trainingsflüge zählen nicht für Abschussrekorde. Die Regeln stehen in app\js\records.js.
+Trainingsflüge zählen nicht für Abschussrekorde. Die Regeln stehen in docs/js/records.js.
 Darunter vergleicht eine Tabelle alle Muster. Ein Klick auf eine Spalte sortiert danach, ein
 zweiter Klick dreht die Reihenfolge um.
 
@@ -295,33 +274,23 @@ Esc beendet es. Auf dem Schild steht die Staffel aus dem Pilotenprofil.
 
 
 DATEN UND SICHERUNG
-Alles liegt im Unterordner "Daten" neben der DCS-Career.exe. Du öffnest ihn im Programm links
-über "Daten und Sicherung" > "Ordner öffnen".
+Dein Logbuch liegt im Speicher deines Browsers auf diesem PC. Löschst du die Browserdaten, ist es
+weg. Wähle deshalb einen Ordner für die Sicherung: "Daten und Sicherung" > "Ordner wählen", zum
+Beispiel unter "Dokumente". Nach jeder Änderung schreibt DCS Career eine Kopie in den Unterordner
+"DCS-Career-Sicherung":
   data.json      alle Piloten, Flüge, eigenen Patches und Einstellungen
   bilder\        hochgeladene Bilder
-  sicherungen\   automatische Sicherungen (die letzten 40)
+  sicherungen\   ältere Stände (die letzten 40)
   freunde\       von Hand geöffnete Pilotendateien deiner Freunde
-  staffel.json   der gewählte gemeinsame Ordner
-Eine Sicherung entsteht vor der ersten Änderung eines Tages und vor dem Löschen eines Piloten.
 
-Backup: das Programm schließen und den Ordner "Daten" kopieren.
-Umzug: DCS Career auf dem neuen PC installieren und bei geschlossenem Programm den Ordner
-"Daten" neben die DCS-Career.exe legen.
-Sicherung zurückholen: Programm schließen, die vorhandene data.json umbenennen, die gewünschte
-Datei aus "sicherungen" nach "Daten" kopieren und in data.json umbenennen.
+Sicherung laden oder Umzug auf einen anderen PC: dort DCS Career öffnen, auf "Vorhandenes Logbuch
+laden" klicken und den Sicherungsordner wählen.
+Einen älteren Stand zurückholen: "Daten und Sicherung" > "Ältere Stände" > "Zurückholen".
+Jeder Browser hat seinen eigenen Speicher. Ein Logbuch in Edge erscheint nicht in Chrome.
 
-
-WEITERGEBEN UND INS INTERNET STELLEN
-Dieser Abschnitt ist für alle, die DCS Career selbst zum Herunterladen anbieten.
-- Lade nur die beiden Dateien aus dem Ordner "Weitergeben" hoch: DCS-Career-Setup.exe und
-  "Pruefsumme - Checksum.txt".
-- Lade niemals den ganzen Programmordner hoch. Darin liegt der Ordner "Daten" mit deinen
-  Piloten, Flügen und Bildern.
-- Das Setup enthält keine Daten. Eingepackt werden das Programm, die beiden Anleitungen und die
-  Ordner app, dcs und src. Eigene Dateien, die du in diese Ordner gelegt hast, kommen mit.
-- Der Name deines Kontos auf der Upload-Seite kann für andere sichtbar sein.
-- Beide Dateien baust du mit src\setup\setup-bauen.ps1 (Rechtsklick > Mit PowerShell
-  ausführen). Jedes neue Setup hat eine neue Prüfsumme. Lade deshalb immer beide zusammen hoch.
+Nicht mehr benutzen: das Skript unter "DCS-Übernahme" entfernen, die App deinstallieren, falls du
+sie installiert hast, und in den Einstellungen des Browsers die Daten von airmatics.github.io
+löschen.
 
 
 HINWEIS
@@ -331,56 +300,65 @@ Namen gehören ihren jeweiligen Inhabern.
 
 
 AUFBAU
-  DCS-Career.exe      Programm (lokaler Server und Fenster)
-  Deinstallieren.exe  entfernt das Programm (nur nach einer Installation mit dem Setup)
-  sprache.txt         die gewählte Sprache
-  build.cmd           baut die EXE neu, nur nach Änderungen in src\ nötig
-  dcs\                Aufzeichnungsskript für DCS
-  src\                Quelltext der EXE
-  src\setup\          Installer; setup-bauen.ps1 baut ihn nach Weitergeben\ (ohne Daten)
-  app\                Oberfläche; Änderungen gelten nach einem Neustart
-    css\              Aussehen: style.css, dienstbuch.css, werkstatt.css (Patch-Werkstatt)
-    look\             Bilder; look\en mit englischer Aufschrift, look\teil für die Patches
-    js\catalog.js     Flugzeuge, Karten, Auswahllisten
-    js\awards.js      Orden und ihre Regeln
-    js\ranks.js       Dienstgrade und Punkte
-    js\dcs.js         macht aus DCS-Aufzeichnungen Flüge
-    js\stats.js       Statistik
-    js\ziele.js       Zeichen der Zielarten in der Statistik
-    js\records.js     persönliche Rekorde
-    js\weekly.js      Wochenaufträge
-    js\unlocks.js     Freischaltungen für die Akte
-    js\look.js        Bilder der Akte (Dateien in app\look)
-    js\portraits.js   fertige Pilotenbilder
-    js\dcsbilder.js   Bilder der Muster aus der DCS-Installation
-    js\squad.js       Staffel: Pilotendateien schreiben, prüfen und vergleichen
-    js\wappen.js      Staffelwappen
-    js\werkstatt.js   Patch-Werkstatt: Patches aufheben, tragen und verschicken
-    js\studio.js      Patch-Werkstatt: Editor
-    js\patch.js       Patch-Werkstatt: Prüfung, Bilder und Patch-Dateien
-    js\motivliste.js  Patch-Werkstatt: Motive und ihre Namen
-    js\vorlagen.js    Patch-Werkstatt: die acht Vorlagen
-    js\stickerei.js   lässt Wappen und Patches im Hintergrund sticken
-    js\stick\         die Stickerei selbst
-    js\jahr.js        Fliegerjahr und das Bild dazu
-    js\pub.js         Staffelkneipe: Plätze und Einrichtung
-    js\demo.js        Beispielpilot
-    js\nations.js     welche Orden zu welcher Nation gehören
-    js\nationart.js   Orden und Abzeichen der Nationen (Motive in nationmotifs.js)
-    js\art.js         Bänder, Metallglanz und Silhouetten
-    js\ribbons.js     Farben der Ordensbänder
-    js\pendants.js    Anhänger nach echten Vorbildern
-    js\orders.js      eigene Orden am Band
-    js\badges.js      Abzeichen ohne Band
-    js\history.js     historische Orden und Medaillenszenen
-    js\heads.js       Köpfe auf Münzen und Medaillen
-    js\motifs.js      gemeinsame Motive der eigenen Entwürfe
-    js\insignia.js    Rangabzeichen (Bilder in app\look, rank-...)
-    js\forge.js       Bausteine: Relief, Email, Kränze, Schwerter
-    js\symbols.js     gemeinsame Zeichenbausteine
-    js\sprache.js     Umschaltung der Sprache
-    js\en.js          englische Texte
-    js\html.js        kleine Helfer für die Oberfläche
-    js\app.js         Ansichten und Formulare
-  Daten\              deine Daten, entsteht beim ersten Start
-Ein neues Setup überschreibt eigene Änderungen in app\. Hebe dir vorher eine Kopie auf.
+  docs/                 die Seite, genau so, wie sie in deinem Browser läuft
+    index.html          Startseite
+    sw.js               hält die Seite ohne Internet bereit (schreibt tools/bauen.js)
+    css/                Aussehen: style.css, dienstbuch.css, werkstatt.css (Patch-Werkstatt)
+    dcs/                Aufzeichnungsskript für DCS
+    images/             Bilder für die Beschreibung auf GitHub
+    look/               Bilder; look/en mit englischer Aufschrift, look/teil für die Patches
+    js/app.js           Ansichten und Formulare
+    js/programm.js      ersetzt das frühere Windows-Programm
+    js/lager.js         Speicher im Browser
+    js/ordner.js        Ordner auswählen und die Erlaubnis dafür
+    js/aufnahmen.js     findet und liest die Aufzeichnungen, richtet das Skript in DCS ein
+    js/sicherung.js     Sicherung und Laden eines Logbuchs
+    js/austausch.js     gemeinsamer Ordner und Pilotendateien von Freunden
+    js/catalog.js       Flugzeuge, Karten, Auswahllisten
+    js/awards.js        Orden und ihre Regeln
+    js/ranks.js         Dienstgrade und Punkte
+    js/dcs.js           macht aus DCS-Aufzeichnungen Flüge
+    js/stats.js         Statistik
+    js/ziele.js         Zeichen der Zielarten in der Statistik
+    js/records.js       persönliche Rekorde
+    js/weekly.js        Wochenaufträge
+    js/unlocks.js       Freischaltungen für die Akte
+    js/look.js          Bilder der Akte (Dateien in docs/look)
+    js/portraits.js     fertige Pilotenbilder
+    js/dcsbilder.js     Bilder der Muster aus der DCS-Installation
+    js/squad.js         Staffel: Pilotendateien schreiben, prüfen und vergleichen
+    js/wappen.js        Staffelwappen
+    js/werkstatt.js     Patch-Werkstatt: Patches aufheben, tragen und verschicken
+    js/studio.js        Patch-Werkstatt: Editor
+    js/patch.js         Patch-Werkstatt: Prüfung, Bilder und Patch-Dateien
+    js/motivliste.js    Patch-Werkstatt: Motive und ihre Namen
+    js/vorlagen.js      Patch-Werkstatt: die acht Vorlagen
+    js/stickerei.js     lässt Wappen und Patches im Hintergrund sticken
+    js/stick/           die Stickerei selbst
+    js/jahr.js          Fliegerjahr und das Bild dazu
+    js/pub.js           Staffelkneipe: Plätze und Einrichtung
+    js/demo.js          Beispielpilot
+    js/nations.js       welche Orden zu welcher Nation gehören
+    js/nationart.js     Orden und Abzeichen der Nationen (Motive in nationmotifs.js)
+    js/art.js           Bänder, Metallglanz und Silhouetten
+    js/ribbons.js       Farben der Ordensbänder
+    js/pendants.js      Anhänger nach echten Vorbildern
+    js/orders.js        eigene Orden am Band
+    js/badges.js        Abzeichen ohne Band
+    js/history.js       historische Orden und Medaillenszenen
+    js/heads.js         Köpfe auf Münzen und Medaillen
+    js/motifs.js        gemeinsame Motive der eigenen Entwürfe
+    js/insignia.js      Rangabzeichen (Bilder in docs/look, rank-...)
+    js/forge.js         Bausteine: Relief, Email, Kränze, Schwerter
+    js/symbols.js       gemeinsame Zeichenbausteine
+    js/sprache.js       Umschaltung der Sprache
+    js/en.js            englische Texte
+    js/html.js          kleine Helfer für die Oberfläche
+  tools/server.js       zeigt die Seite zum Testen auf dem eigenen PC
+  tools/bauen.js        nach jeder Änderung ausführen
+
+EIGENE KOPIE
+Für dich selbst darfst du DCS Career verändern, zum Beispiel die Punkte für eine Beförderung. Lade
+die Dateien von GitHub herunter, installiere Node.js und gib im Ordner "node tools/server.js" ein.
+Öffne dann http://localhost:47900/DCS-Career/. Nach jeder Änderung: "node tools/bauen.js".
+Die eigene Kopie hat ein eigenes Logbuch. Was du weitergeben darfst, steht in LICENSE.md.

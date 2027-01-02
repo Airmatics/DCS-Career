@@ -1,7 +1,4 @@
-# Your own pilots and flights. Never publish this folder.
-/Daten/
-
-# Created when the program is built or started
-/DCS-Career.exe
-/Weitergeben/
-/sprache.txt
+# Your own pilots, flights and backups. Never publish these folders.
+Daten/
+DCS-Career-Sicherung/
+*.dcspilot

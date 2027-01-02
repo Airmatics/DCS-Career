@@ -6,23 +6,20 @@ Please do not open a public issue for a security problem. [Report it privately](
 
 Only the latest version receives fixes.
 
-## Checking your download
+## The right address
 
-Download DCS Career only from the [releases page](../../releases/latest) of this repository. To check that the file reached you unchanged, open PowerShell in the folder with the file and enter:
-
-```powershell
-Get-FileHash .\DCS-Career-2.0-Portable.zip
-```
-
-The value under "Hash" has to match the SHA-256 value in the release notes. If it does not, do not use the file.
-
-The checksum shows that your file is the same as the one published here. It does not replace your own judgment of whether you trust the source.
+The only official address is `https://airmatics.github.io/DCS-Career/`. DCS Career never asks for a password, and it does not ask you to download or run a program.
 
 ## How DCS Career is built
 
-- The program never asks for administrator rights. The setup of version 2.0 installs it only for the current Windows account.
-- The program and its window communicate through a server that is bound to `localhost`. Requests from other devices and from other websites are rejected.
-- The pages of the program may only load content from that server. A content security policy blocks everything else.
-- The program itself opens no connections to the internet. It has no update check and sends no usage data.
-- In the DCS folder the program only writes its recording script (`Scripts\Hooks\DCS-Logbuch.lua`) and the recordings (`Logbuch`).
+- DCS Career is a web page without a program file. It runs inside the protected environment of the browser.
+- It can only open folders that you choose yourself. The browser asks for your permission and lets you take it back at any time.
+- In the DCS folder it writes only its recording script (`Scripts\Hooks\DCS-Logbuch.lua`), and only when you click "Set up in DCS". That script runs inside DCS and writes the recordings (`Logbuch`).
+- In the backup folder it writes only into the subfolder `DCS-Career-Sicherung`.
+- A content security policy allows the page to load content only from its own address. Connections to other servers are blocked.
+- There is no account, no usage data and no advertising.
 - If you connect a squadron, pilot files are exchanged through the folder you choose. Anyone with access to that folder can read and delete them.
+
+## The earlier Windows program
+
+Versions 2.0 and 2.0.1 were a Windows program. They no longer receive fixes. If you still want to use one of them, compare the checksum with the one in its [release notes](../../releases) before you start it.
