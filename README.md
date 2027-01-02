@@ -63,28 +63,36 @@ All pilots and flights in the pictures are made up.
 
 ## Installation
 
-1. Download `DCS-Career-Setup.exe` from the [latest release](../../releases/latest).
-2. Run it and choose English or German at the top of the window.
-3. Leave "Import flights from DCS automatically" ticked if you want the automatic import. Then click "Install".
-4. Restart DCS once. From then on, new flights appear in the logbook after the mission has ended.
+1. Download `DCS-Career-2.0-Portable.zip` from the [latest release](../../releases/latest).
+2. Right-click the ZIP file and choose "Extract All". Put the folder `DCS-Career` in a permanent place, for example "Documents". Do not use `C:\Program Files`, because the program is not allowed to save data there.
+3. Double-click `DCS-Career.exe`. You can switch between English and German at the bottom left.
+4. For the automatic import, click "DCS import" on the left and then "Set up in DCS". Restart DCS once. From then on, new flights appear in the logbook after the mission has ended.
+
+If you installed version 2.0 with the setup, you do not need to change anything. The program is the same.
 
 DCS Career was developed and tested on Windows 11. Windows 10 should work as well, but has not been tested. The window is displayed by Microsoft Edge, which is part of Windows, or by Google Chrome.
 
-To update, close DCS Career and run the new setup. Your pilots and flights are kept.
+To update, close DCS Career and unzip the new version. Then copy the folder `Daten` with your pilots and flights from the old folder next to the new `DCS-Career.exe`.
 
-To uninstall, open Windows Settings > Apps > Installed apps and choose DCS Career. This also removes the script from DCS. You are asked whether to delete your pilots and flights as well.
+To remove the program, first remove the script under "DCS import". Then close the program and delete the folder `DCS-Career`. Your pilots and flights are in the subfolder `Daten`, so keep a copy if you still need them. If you used the setup, open Windows Settings > Apps > Installed apps instead.
+
+### Why there is no setup at the moment
+
+Windows Defender currently flags the setup of version 2.0 as `Trojan:Win32/Wacatac.B!ml`. This is an automatic machine-learning detection and most likely a false positive. It was reported to Microsoft on January 2, 2027, and the review is still in progress.
+
+The ZIP file contains the same program without the setup. Defender did not flag it in tests on January 2, 2027. If your antivirus program reports something, please do not turn it off. Open an [issue](../../issues) instead.
 
 ### If Windows shows a warning
 
-The setup is not digitally signed. Windows may therefore say "Windows protected your PC" and "Unknown publisher" when you start it. This only means that Windows does not know who published the file.
+The program is not digitally signed. Windows may therefore say "Windows protected your PC" and "Unknown publisher" when you start it. This only means that Windows does not know who published the file.
 
-Check your download before you run it. Open PowerShell in the folder with the file and enter:
+Check your download before you unzip it. Open PowerShell in the folder with the file and enter:
 
 ```powershell
-Get-FileHash .\DCS-Career-Setup.exe
+Get-FileHash .\DCS-Career-2.0-Portable.zip
 ```
 
-Compare the value under "Hash" with the SHA-256 value in the [release notes](../../releases/latest). If the values differ, do not run the file. If they match, you have the original file. Whether you trust it is up to you: the complete source code is in this repository, and you can [build the program yourself](#building-from-source). To continue, click "More info" and then "Run anyway".
+Compare the value under "Hash" with the SHA-256 value in the [release notes](../../releases/latest). If the values differ, do not use the file. If they match, you have the original file. Whether you trust it is up to you: the complete source code is in this repository, and you can [build the program yourself](#building-from-source). To continue, click "More info" and then "Run anyway".
 
 ### Good to know
 
@@ -93,7 +101,7 @@ Compare the value under "Hash" with the SHA-256 value in the [release notes](../
 
 ## Safety and privacy
 
-- The setup needs no administrator rights and downloads nothing.
+- DCS Career needs no administrator rights and downloads nothing.
 - DCS Career does not connect to the internet. It collects no usage data and does not check for updates.
 - The program window talks to a small server inside the program. It only answers requests from your own PC.
 - Your pilots, flights and pictures stay on your PC. The program makes automatic backups of them.
@@ -104,12 +112,12 @@ This is what ends up on your PC:
 
 | Location | Content |
 | --- | --- |
-| `%LOCALAPPDATA%\Programs\DCS-Career` | The program with its source code and guides. The subfolder `Daten` holds your data. |
-| Start menu, desktop | One shortcut each. The one on the desktop is optional. |
+| The folder `DCS-Career`, wherever you put it | The program and its guides. The subfolder `Daten` holds your data. |
 | `Saved Games\DCS\Scripts\Hooks\DCS-Logbuch.lua` | The script that records your flights, only if you use the automatic import. |
-| `Saved Games\DCS\Logbuch` | The recordings. In multiplayer they can contain the names of other players. They stay there after uninstalling, and you may delete them. |
+| `Saved Games\DCS\Logbuch` | The recordings. In multiplayer they can contain the names of other players. They stay there when you remove the program, and you may delete them. |
 | `%LOCALAPPDATA%\DCS-Logbuch` | The browser profile of the program window. |
-| Windows registry | The entry in the list of installed apps, only for your Windows account. |
+
+The setup of version 2.0 puts the program into `%LOCALAPPDATA%\Programs\DCS-Career`. It also adds shortcuts and an entry in the list of installed apps.
 
 ## Building from source
 
@@ -119,7 +127,7 @@ You only need Windows. The build uses the C# compiler of the .NET Framework, whi
 2. Run `build.cmd`. It creates `DCS-Career.exe` in the same folder, and you can start it right away.
 3. To build the setup as well, right-click `src\setup\setup-bauen.ps1` and choose "Run with PowerShell". You find the setup in the new folder `Weitergeben`.
 
-A setup you build yourself has a different checksum from the one in the release, because the compiler writes the time of the build into the file.
+A program or setup you build yourself has a different checksum from the one in the release, because the compiler writes the time of the build into the file.
 
 | Folder | Content |
 | --- | --- |
@@ -128,7 +136,7 @@ A setup you build yourself has a different checksum from the one in the release,
 | `dcs` | Recording script for DCS (Lua) |
 | `docs` | Pictures for this page |
 
-The complete guide to the program is in [README.txt](README.txt), in German in [LIESMICH.txt](LIESMICH.txt). Comments in the code and many file names are in German.
+The complete guide to the program is in [README.txt](README.txt), in German in [LIESMICH.txt](LIESMICH.txt). The sections about installing and uninstalling describe the setup. Comments in the code and many file names are in German.
 
 ## Questions and bugs
 
